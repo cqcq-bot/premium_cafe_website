@@ -1,0 +1,11 @@
+.footer { background: #30251e; color: #eee3d7; padding: 4.5rem max(2rem, 5vw) 1.5rem; }
+.footerTop { align-items: start; display: flex; justify-content: space-between; margin: 0 auto; max-width: 76rem; }
+.wordmark { align-items: center; color: #f5ece3; display: inline-flex; font-size: 0.78rem; font-weight: 700; gap: 0.55rem; letter-spacing: 0.04em; }
+.mark { align-items: center; border: 1px solid currentColor; border-radius: 50%; display: inline-flex; font-family: var(--font-heading); font-size: 0.8rem; font-weight: 400; height: 1.65rem; justify-content: center; width: 1.65rem; }
+.footerLinks { display: flex; gap: clamp(3rem, 10vw, 10rem); }
+.footerLinks div { display: flex; flex-direction: column; gap: 0.55rem; }
+.footerLinks p { color: #ae927c; font-size: 0.64rem; letter-spacing: 0.14em; margin: 0 0 0.45rem; text-transform: uppercase; }
+.footerLinks a { color: #dfd0c2; font-size: 0.78rem; transition: color var(--duration-fast) var(--ease-standard); }
+.footerLinks a:hover { color: #fff8f0; }
+.footerBottom { border-top: 1px solid #5b493c; color: #a88f7d; display: flex; font-size: 0.65rem; justify-content: space-between; margin: 5rem auto 0; max-width: 76rem; padding-top: 1.2rem; }
+@media (max-width: 47.99rem) { .footer { padding-inline: 1.5rem; } .footerTop { display: block; } .footerLinks { gap: 3.5rem; margin-top: 3rem; } .footerBottom { gap: 1rem; line-height: 1.5; margin-top: 4rem; } }

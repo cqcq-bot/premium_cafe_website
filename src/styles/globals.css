@@ -1,0 +1,139 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-heading: var(--font-heading);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+}
+
+:root {
+  color-scheme: light;
+  --background: oklch(0.985 0.008 85);
+  --foreground: oklch(0.22 0.025 55);
+  --card: oklch(0.995 0.004 85);
+  --card-foreground: var(--foreground);
+  --primary: oklch(0.31 0.055 55);
+  --primary-foreground: oklch(0.98 0.008 85);
+  --secondary: oklch(0.93 0.018 82);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.95 0.012 82);
+  --muted-foreground: oklch(0.49 0.025 55);
+  --accent: oklch(0.72 0.11 70);
+  --accent-foreground: oklch(0.2 0.03 55);
+  --destructive: oklch(0.58 0.2 25);
+  --border: oklch(0.86 0.025 80);
+  --input: var(--border);
+  --ring: oklch(0.58 0.08 70);
+  --radius: 0.75rem;
+  --font-sans: "Inter", "Segoe UI", Arial, sans-serif;
+  --font-heading: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --duration-instant: 100ms;
+  --duration-fast: 180ms;
+  --duration-normal: 320ms;
+  --duration-slow: 600ms;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.19 0.018 55);
+  --foreground: oklch(0.94 0.012 85);
+  --card: oklch(0.235 0.02 55);
+  --card-foreground: var(--foreground);
+  --primary: oklch(0.83 0.06 75);
+  --primary-foreground: oklch(0.2 0.025 55);
+  --secondary: oklch(0.29 0.025 55);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.27 0.02 55);
+  --muted-foreground: oklch(0.72 0.025 75);
+  --accent: oklch(0.76 0.1 75);
+  --accent-foreground: oklch(0.2 0.025 55);
+  --border: oklch(0.4 0.025 55);
+  --input: var(--border);
+  --ring: oklch(0.76 0.1 75);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  html { @apply font-sans; scroll-behavior: smooth; }
+  body {
+    @apply bg-background text-foreground;
+    min-width: 320px;
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: color-mix(in oklch, var(--accent) 35%, transparent); }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+}
+
+@layer components {
+  .app-shell { display: flex; min-height: 100dvh; flex-direction: column; }
+  .app-shell__header, .app-shell__footer { flex: none; }
+  .app-shell__main { display: flex; min-height: 0; flex: 1; flex-direction: column; }
+  .skip-link { position: fixed; top: 1rem; left: 1rem; z-index: 50; transform: translateY(-200%); border-radius: var(--radius-sm); background: var(--foreground); color: var(--background); padding: 0.625rem 0.875rem; transition: transform var(--duration-fast) var(--ease-standard); }
+  .skip-link:focus { transform: translateY(0); }
+  .layout-container { width: min(100% - 2rem, 76rem); margin-inline: auto; }
+  .layout-stack { display: flex; flex-direction: column; }
+  .layout-stack--gap-none { gap: var(--space-0); }
+  .layout-stack--gap-xs { gap: var(--space-2); }
+  .layout-stack--gap-sm { gap: var(--space-3); }
+  .layout-stack--gap-md { gap: var(--space-5); }
+  .layout-stack--gap-lg { gap: var(--space-8); }
+  .layout-stack--gap-xl { gap: var(--space-12); }
+  .layout-stack--align-start { align-items: flex-start; }
+  .layout-stack--align-center { align-items: center; }
+  .layout-stack--align-end { align-items: flex-end; }
+  .layout-stack--align-stretch { align-items: stretch; }
+  .type-eyebrow { color: var(--muted-foreground); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.12em; line-height: 1.4; text-transform: uppercase; }
+  .type-heading { font-family: var(--font-heading); font-size: clamp(1.75rem, 4vw, 3rem); font-weight: 500; line-height: 1.08; }
+  .type-body { color: var(--muted-foreground); font-size: 1rem; line-height: 1.65; }
+  .type-caption { color: var(--muted-foreground); font-size: 0.75rem; line-height: 1.5; }
+}
+
+@media (min-width: 48rem) {
+  .layout-container { width: min(100% - 4rem, 76rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}

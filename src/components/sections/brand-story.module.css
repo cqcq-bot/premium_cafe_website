@@ -1,0 +1,96 @@
+.sectionShell { margin: 0 auto; max-width: 76rem; padding: 8rem 2rem; width: 100%; }
+.eyebrow { color: #92735a; font-size: 0.67rem; font-weight: 700; letter-spacing: 0.16em; margin-bottom: 1.35rem; text-transform: uppercase; }
+.sectionIntro h2, .philosophy h2, .craftHeader h2, .menuHeader h2, .momentsHeader h2 { color: #3c2c21; font-family: var(--font-heading); font-size: clamp(2.7rem, 5.2vw, 5.2rem); font-weight: 400; letter-spacing: -0.025em; line-height: 0.98; margin: 0; }
+.sectionIntro h2 em, .philosophy h2 em, .craftHeader h2 em, .menuHeader h2 em, .momentsHeader h2 em { color: #866548; font-style: italic; }
+.introCopy, .philosophyCopy, .craftLead, .menuLead { color: #756457; font-size: 0.98rem; line-height: 1.7; }
+
+.collection { background: #f4eee6; }
+.sectionIntro { align-items: end; display: grid; grid-template-columns: 1.1fr 0.9fr; margin-bottom: 4rem; }
+.sectionIntro .eyebrow { grid-column: 1 / -1; }
+.introCopy { justify-self: end; margin: 0 0 0.25rem; max-width: 18rem; }
+.drinkGrid { display: grid; gap: 1.25rem; grid-template-columns: repeat(4, 1fr); }
+.drinkCard { cursor: default; transition: box-shadow var(--duration-normal) var(--ease-standard); }
+.drinkCard:hover { box-shadow: 0 1rem 2rem rgba(72, 43, 25, 0.1); }
+.drinkImage { aspect-ratio: 0.78; background: #d9c8b8; overflow: hidden; position: relative; }
+.imageParallax { height: 116%; inset: -8%; position: absolute; width: 116%; }
+.imageParallax img { object-fit: cover; }
+.drinkImage img { object-fit: cover; transition: transform var(--duration-slow) var(--ease-standard), filter var(--duration-slow) var(--ease-standard); }
+.drinkCard:hover .drinkImage img { filter: saturate(1.08); transform: scale(1.045); }
+.cardMeta { align-items: start; display: flex; gap: 1rem; justify-content: space-between; padding-top: 1rem; }
+.cardMeta h3 { color: #433227; font-family: var(--font-heading); font-size: 1.28rem; font-weight: 400; margin: 0 0 0.4rem; }
+.cardMeta p { color: #806f60; font-size: 0.78rem; line-height: 1.55; margin: 0; max-width: 12rem; }
+.cardMeta > span { color: #806147; font-size: 0.75rem; padding-top: 0.2rem; }
+
+.philosophy { background: #ded0c0; }
+.philosophyGrid { display: grid; gap: 3rem; grid-template-columns: 0.7fr 1.3fr; }
+.philosophyGrid > div { max-width: 43rem; }
+.philosophyCopy { max-width: 29rem; margin: 2rem 0 0 14%; }
+.philosophyCopy + .philosophyCopy { margin-top: 1rem; }
+
+.craftsmanship { background: #31271f; color: #f2e7db; }
+.craftHeader { align-items: end; display: grid; grid-template-columns: 1fr 0.6fr; margin-bottom: 6rem; }
+.craftHeader h2 { color: #f2e7db; }
+.craftHeader h2 em { color: #cda984; }
+.craftHeader .eyebrow { color: #cda984; }
+.craftLead { color: #c2aea0; justify-self: end; margin: 0 0 0.4rem; max-width: 18rem; }
+.craftTimeline { display: grid; grid-template-columns: repeat(4, 1fr); }
+.craftStep { min-height: 13rem; padding-right: 2rem; position: relative; }
+.stepNumber { color: #cda984; display: block; font-size: 0.67rem; letter-spacing: 0.1em; margin-bottom: 4.4rem; }
+.craftStep h3 { color: #f2e7db; font-family: var(--font-heading); font-size: 1.7rem; font-weight: 400; margin: 0 0 0.7rem; }
+.craftStep p { color: #b7a49a; font-size: 0.84rem; line-height: 1.6; margin: 0; max-width: 13rem; }
+.stepLine { background: #715646; height: 1px; left: 1.9rem; position: absolute; right: 0.8rem; top: 0.25rem; }
+
+.menu { background: #f4eee6; }
+.menuHeader { align-items: end; display: grid; grid-template-columns: 1fr 0.6fr; margin-bottom: 4.5rem; }
+.menuLead { justify-self: end; margin: 0 0 0.35rem; max-width: 18rem; }
+.categoryList { border-top: 1px solid #d5c5b5; }
+.category { align-items: center; border-bottom: 1px solid #d5c5b5; color: #413126; display: grid; gap: 1.5rem; grid-template-columns: 3rem 1fr 1fr auto; padding: 1.45rem 0; transition: color var(--duration-fast) var(--ease-standard), padding var(--duration-normal) var(--ease-standard); }
+.category:hover { color: #9a6f4d; padding-inline: 0.7rem; }
+.categoryCount { color: #9b7d65; font-size: 0.67rem; }
+.categoryName { font-family: var(--font-heading); font-size: clamp(1.7rem, 3vw, 2.8rem); }
+.categoryDetail { color: #806f60; font-size: 0.8rem; }
+.categoryArrow { font-size: 1.25rem; transition: transform var(--duration-fast) var(--ease-standard); }
+.category:hover .categoryArrow { transform: translate(3px, -3px); }
+
+.moments { background: #e9dfd3; }
+.momentsHeader { align-items: end; display: flex; justify-content: space-between; margin-bottom: 4rem; }
+.momentsHeader .eyebrow { align-self: start; }
+.momentGrid { display: grid; gap: 1rem; grid-template-columns: 1.25fr 0.75fr 0.75fr 1.1fr; grid-template-rows: 13rem 15rem; }
+.moment { background: #c7b3a0; margin: 0; overflow: hidden; position: relative; }
+.moment img { object-fit: cover; transition: filter var(--duration-slow) var(--ease-standard), transform var(--duration-slow) var(--ease-standard); }
+.moment:hover img { filter: saturate(1.08); transform: scale(1.04); }
+.moment figcaption { bottom: 1rem; color: #fffaf3; font-size: 0.68rem; left: 1rem; letter-spacing: 0.12em; opacity: 0; position: absolute; text-transform: uppercase; transform: translateY(0.4rem); transition: opacity var(--duration-normal) var(--ease-standard), transform var(--duration-normal) var(--ease-standard); z-index: 1; }
+.moment::after { background: linear-gradient(transparent, rgba(39, 25, 16, 0.55)); content: ""; inset: 0; opacity: 0; position: absolute; transition: opacity var(--duration-normal) var(--ease-standard); }
+.moment:hover::after, .moment:hover figcaption { opacity: 1; }
+.moment:hover figcaption { transform: translateY(0); }
+.moment1 { grid-row: span 2; }
+.moment2 { grid-column: span 2; }
+
+@media (max-width: 63.99rem) {
+  .drinkGrid { grid-template-columns: repeat(2, 1fr); row-gap: 2.5rem; }
+  .craftTimeline { gap: 2rem 0; grid-template-columns: repeat(2, 1fr); }
+  .craftStep:nth-child(2) .stepLine { display: none; }
+  .craftStep:nth-child(3), .craftStep:nth-child(4) { min-height: 11rem; }
+}
+@media (max-width: 47.99rem) {
+  .sectionShell { padding: 5.5rem 1.5rem; }
+  .sectionIntro, .philosophyGrid, .craftHeader, .menuHeader { display: block; }
+  .sectionIntro .introCopy, .craftLead, .menuLead { margin: 1.7rem 0 0; max-width: 23rem; }
+  .drinkGrid { grid-template-columns: 1fr; }
+  .drinkImage { aspect-ratio: 1.12; }
+  .philosophyCopy { margin-left: 0; }
+  .craftHeader { margin-bottom: 4rem; }
+  .craftTimeline { display: block; }
+  .craftStep { border-top: 1px solid #715646; min-height: 0; padding: 1.5rem 0 1.7rem; }
+  .stepNumber { margin-bottom: 1.4rem; }
+  .stepLine { display: none; }
+  .category { gap: 0.7rem; grid-template-columns: 2rem 1fr auto; }
+  .categoryDetail { display: none; }
+  .categoryName { font-size: 2rem; }
+  .momentsHeader { display: block; }
+  .momentGrid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 14rem 10rem 12rem; }
+  .moment1 { grid-row: span 1; }
+  .moment2 { grid-column: span 2; }
+  .moment3 { grid-column: span 1; }
+  .moment4 { grid-column: span 1; }
+}

@@ -1,0 +1,69 @@
+.experienceShell { margin: 0 auto; max-width: 76rem; padding: 8rem 2rem; width: 100%; }
+.eyebrow { color: #98785f; font-size: 0.67rem; font-weight: 700; letter-spacing: 0.16em; margin-bottom: 1.25rem; text-transform: uppercase; }
+.experienceIntro h2, .reservation h2, .visit h2, .faq h2, .instagram h2 { color: #3e3025; font-family: var(--font-heading); font-size: clamp(2.8rem, 5.4vw, 5.4rem); font-weight: 400; letter-spacing: -0.025em; line-height: 0.96; margin: 0; }
+.experienceIntro h2 em, .reservation h2 em, .visit h2 em, .faq h2 em, .instagram h2 em { color: #89694d; font-style: italic; }
+.menuExperience { background: #efe6db; }
+.experienceIntro { display: grid; grid-template-columns: 1fr 0.65fr; margin-bottom: 3.5rem; }
+.experienceIntro > p:last-child { align-self: end; color: #78695d; font-size: 0.95rem; line-height: 1.7; margin: 0 0 0.25rem; max-width: 20rem; }
+.filterBar { border-bottom: 1px solid #d2c2b2; display: flex; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 0; }
+.filterButton { background: transparent; border: 0; border-bottom: 1px solid transparent; color: #8b7767; cursor: pointer; font-size: 0.76rem; padding: 0 0 0.9rem; transition: border-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard); }
+.filterButton:hover, .filterButton[aria-pressed="true"] { border-color: #4d3829; color: #4d3829; }
+.menuItems { display: grid; gap: 0 3rem; grid-template-columns: 1fr 1fr; }
+.menuItem { align-items: start; border-bottom: 1px solid #d2c2b2; display: flex; gap: 1rem; justify-content: space-between; min-height: 8rem; padding: 1.6rem 0; }
+.menuItem { transition: background-color var(--duration-fast) var(--ease-standard), padding var(--duration-normal) var(--ease-standard); }
+.menuItem:hover { background: rgba(255, 250, 243, 0.28); padding-inline: 0.75rem; }
+.menuItem h3 { color: #453328; font-family: var(--font-heading); font-size: 1.65rem; font-weight: 400; margin: 0.3rem 0 0.45rem; }
+.menuItem > span { color: #805d42; font-size: 0.8rem; padding-top: 0.3rem; }
+.menuCategory { color: #98785f; font-size: 0.64rem; letter-spacing: 0.12em; margin: 0; text-transform: uppercase; }
+.menuNote { color: #7c6c60; font-size: 0.78rem; margin: 0; }
+
+.reservation { background: #d9c8b7; }
+.reservationGrid, .visitGrid, .faqGrid { display: grid; gap: 6rem; grid-template-columns: 0.8fr 1.2fr; }
+.reservationCopy { color: #756255; font-size: 0.96rem; line-height: 1.7; margin: 2rem 0 0 10%; max-width: 17rem; }
+.reservationForm { background: rgba(252, 247, 240, 0.58); border: 1px solid rgba(89, 61, 40, 0.14); border-radius: 0.35rem; padding: clamp(1.5rem, 4vw, 3.2rem); }
+.formRow { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; }
+.reservationForm label { color: #6d5747; display: flex; flex-direction: column; font-size: 0.67rem; gap: 0.55rem; letter-spacing: 0.1em; margin-bottom: 1.4rem; text-transform: uppercase; }
+.reservationForm input, .reservationForm select { appearance: none; background: transparent; border: 0; border-bottom: 1px solid #b8a18b; border-radius: 0; color: #3f3025; font-family: var(--font-sans); font-size: 0.92rem; letter-spacing: 0; outline: none; padding: 0.35rem 0 0.75rem; text-transform: none; width: 100%; }
+.reservationForm input:focus, .reservationForm select:focus { border-color: #503927; }
+.formSubmit { align-items: center; background: #3b2b21; border: 0; border-radius: 999px; color: #fbf4eb; cursor: pointer; display: flex; font-size: 0.78rem; justify-content: space-between; margin-top: 1.2rem; padding: 0.95rem 1.25rem; transition: background var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard); width: 100%; }
+.formSubmit:hover { background: #6d4d37; transform: translateY(-2px); }
+.formStatus { color: #806a58; font-size: 0.72rem; line-height: 1.5; margin: 1.2rem 0 0; }
+
+.visit { background: #f5eee6; }
+.visitGrid { grid-template-columns: 0.7fr 1.3fr; }
+.visitDetails { display: grid; gap: 2rem; grid-template-columns: 0.8fr 0.8fr 1.4fr; }
+.visitDetails p, .visitDetails a { color: #6f5e51; font-size: 0.87rem; line-height: 1.7; margin: 0; }
+.visitDetails a { border-bottom: 1px solid #bca691; display: inline-block; margin-top: 0.65rem; }
+.detailLabel { color: #a27e60 !important; font-size: 0.64rem !important; letter-spacing: 0.14em; margin-bottom: 0.8rem !important; text-transform: uppercase; }
+.mapPlaceholder { align-items: center; background: linear-gradient(135deg, #d9c7b5, #ecdfd1); border: 1px solid #d0bda9; color: #7b634f; display: flex; font-size: 0.72rem; justify-content: center; min-height: 11rem; overflow: hidden; position: relative; }
+.mapPlaceholder::before, .mapPlaceholder::after { border: 1px solid rgba(125, 95, 70, 0.25); content: ""; height: 140%; position: absolute; transform: rotate(42deg); width: 1px; }
+.mapPlaceholder::after { transform: rotate(-42deg); }
+.mapPlaceholder i { border: 1px solid #866345; border-radius: 50%; height: 0.8rem; position: absolute; width: 0.8rem; }
+
+.faq { background: #e7dbce; }
+.faqGrid { grid-template-columns: 0.75fr 1.25fr; }
+.faqList { border-top: 1px solid #cbb7a3; }
+.faqItem { border-bottom: 1px solid #cbb7a3; }
+.faqItem h3 { margin: 0; }
+.faqItem button { align-items: center; background: transparent; border: 0; color: #4c392b; cursor: pointer; display: flex; font-family: var(--font-heading); font-size: 1.4rem; font-weight: 400; justify-content: space-between; padding: 1.35rem 0; text-align: left; width: 100%; }
+.faqItem button svg { color: #9c795b; flex: 0 0 auto; }
+.faqAnswer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--duration-normal) var(--ease-standard); }
+.faqAnswer[data-open="true"] { grid-template-rows: 1fr; }
+.faqAnswer p { color: #766658; font-size: 0.87rem; line-height: 1.7; margin: 0; max-width: 34rem; overflow: hidden; padding: 0; }
+.faqAnswer[data-open="true"] p { padding: 0 2rem 1.35rem 0; }
+
+.instagram { background: #f5eee6; }
+.instagramHeader { align-items: end; display: grid; grid-template-columns: 1fr 1fr auto; margin-bottom: 3.5rem; }
+.instagramHeader a { align-items: center; border-bottom: 1px solid #bda48c; color: #6c503b; display: inline-flex; font-size: 0.75rem; gap: 0.6rem; padding-bottom: 0.35rem; }
+.instagramGrid { display: grid; gap: 1rem; grid-template-columns: 1.25fr 0.85fr 0.85fr 1.1fr; }
+.instagramImage { aspect-ratio: 0.78; background: #d7c4b1; display: block; overflow: hidden; position: relative; }
+.instagramImage .imageParallax { height: 116%; inset: -8%; position: absolute; width: 116%; }
+.instagramImage img { object-fit: cover; transition: filter var(--duration-slow) var(--ease-standard), transform var(--duration-slow) var(--ease-standard); }
+.instagramImage::after { background: linear-gradient(transparent, rgba(39, 25, 16, 0.48)); content: ""; inset: 0; opacity: 0; position: absolute; transition: opacity var(--duration-normal) var(--ease-standard); }
+.instagramImage:hover::after { opacity: 1; }
+.instagramImage:hover img { filter: saturate(1.08); transform: scale(1.045); }
+.instagramImage span { bottom: 1rem; color: #fff7ee; font-size: 0.65rem; left: 1rem; letter-spacing: 0.12em; opacity: 0; position: absolute; text-transform: uppercase; transform: translateY(0.35rem); transition: opacity var(--duration-normal) var(--ease-standard), transform var(--duration-normal) var(--ease-standard); z-index: 1; }
+.instagramImage:hover span { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 63.99rem) { .visitDetails { grid-template-columns: 1fr 1fr; } .mapPlaceholder { grid-column: 1 / -1; } }
+@media (max-width: 47.99rem) { .experienceShell { padding: 5.5rem 1.5rem; } .experienceIntro, .reservationGrid, .visitGrid, .faqGrid, .instagramHeader { display: block; } .experienceIntro > p:last-child, .reservationCopy { margin: 1.75rem 0 0; max-width: 23rem; } .filterBar { gap: 1rem; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; } .filterBar::-webkit-scrollbar { display: none; } .filterButton { flex: 0 0 auto; } .menuItems { display: block; } .reservationGrid > div { margin-bottom: 2.5rem; } .visitGrid > div:first-child { margin-bottom: 2.5rem; } .visitDetails { display: grid; grid-template-columns: 1fr 1fr; } .mapPlaceholder { grid-column: 1 / -1; } .faqGrid > div:first-child { margin-bottom: 2.5rem; } .instagramHeader a { display: inline-block; margin-top: 1.5rem; } .instagramGrid { grid-template-columns: 1fr 1fr; } }
