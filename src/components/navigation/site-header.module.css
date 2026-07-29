@@ -1,11 +1,11 @@
 .header {
   align-items: center;
-  background: color-mix(in oklch, var(--background) 58%, transparent);
+  background: color-mix(in oklch, var(--background) 86%, transparent);
   border: 1px solid color-mix(in oklch, var(--foreground) 10%, transparent);
   border-radius: 999px;
-  box-shadow: 0 12px 38px color-mix(in oklch, var(--foreground) 9%, transparent);
+  box-shadow: 0 8px 24px color-mix(in oklch, var(--foreground) 7%, transparent);
   display: flex;
-  gap: 1.5rem;
+  gap: 1.25rem;
   left: 50%;
   max-width: 76rem;
   padding: 0.7rem 0.75rem 0.7rem 1rem;
@@ -25,19 +25,22 @@
 .scrolled { padding-block: 0.48rem; top: 0.75rem; }
 .wordmark { align-items: center; color: var(--foreground); display: inline-flex; font-size: 0.76rem; font-weight: 700; gap: 0.55rem; letter-spacing: 0.04em; white-space: nowrap; }
 .mark { align-items: center; border: 1px solid currentColor; border-radius: 50%; display: inline-flex; font-family: var(--font-heading); font-size: 0.8rem; font-weight: 400; height: 1.65rem; justify-content: center; width: 1.65rem; }
-.desktopLinks { display: flex; gap: 1.5rem; margin-inline: auto; }
-.link { color: var(--muted-foreground); font-size: 0.74rem; transition: color var(--duration-fast) var(--ease-standard); }
+.desktopLinks { display: flex; gap: 1.7rem; margin-inline: auto; }
+.link { color: var(--muted-foreground); font-size: 0.74rem; position: relative; transition: color var(--duration-fast) var(--ease-standard); }
+.link::after { background: var(--accent); bottom: -0.35rem; content: ""; height: 1px; left: 0; position: absolute; transform: scaleX(0); transform-origin: left; transition: transform var(--duration-fast) var(--ease-standard); width: 100%; }
 .link:hover { color: var(--foreground); }
-.reserveLink { border-left: 1px solid color-mix(in oklch, var(--foreground) 12%, transparent); color: var(--foreground); font-size: 0.74rem; padding-left: 1.5rem; white-space: nowrap; }
+.link:hover::after, .link:focus-visible::after { transform: scaleX(1); }
+.reserveLink { border: 1px solid color-mix(in oklch, var(--foreground) 16%, transparent); border-radius: 999px; color: var(--foreground); font-size: 0.72rem; padding: 0.55rem 0.9rem; transition: background-color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard); white-space: nowrap; }
+.reserveLink:hover { background: var(--foreground); border-color: var(--foreground); color: var(--background); }
 .menuButton { align-items: center; background: transparent; border: 0; color: var(--foreground); cursor: pointer; display: none; height: 2.75rem; justify-content: center; margin-left: auto; padding: 0; width: 2.75rem; }
 .mobileMenu { display: none; }
 
 @media (max-width: 47.99rem) {
   .desktopLinks, .reserveLink { display: none; }
   .menuButton { display: inline-flex; }
-  .mobileMenu { background: color-mix(in oklch, var(--background) 92%, transparent); border: 1px solid color-mix(in oklch, var(--foreground) 10%, transparent); border-radius: 1.15rem; display: flex; flex-direction: column; gap: 0.1rem; left: 0; opacity: 0; padding: 0.55rem; pointer-events: none; position: absolute; right: 0; top: calc(100% + 0.6rem); transform: translateY(-0.5rem); transition: opacity var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard), visibility var(--duration-fast); visibility: hidden; backdrop-filter: blur(18px); }
+  .mobileMenu { background: color-mix(in oklch, var(--background) 94%, transparent); border: 1px solid color-mix(in oklch, var(--foreground) 10%, transparent); border-radius: 0.75rem; display: flex; flex-direction: column; gap: 0.1rem; left: 0; opacity: 0; padding: 0.55rem; pointer-events: none; position: absolute; right: 0; top: calc(100% + 0.6rem); transform: translateY(-0.5rem); transition: opacity var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard), visibility var(--duration-fast); visibility: hidden; }
   .mobileMenuOpen { opacity: 1; pointer-events: auto; transform: translateY(0); visibility: visible; }
-  .mobileLink, .mobileReserve { align-items: center; border-radius: 0.7rem; color: var(--foreground); display: flex; font-size: 0.85rem; min-height: 2.75rem; padding: 0.75rem 0.85rem; }
-  .mobileLink:hover { background: var(--muted); }
+  .mobileLink, .mobileReserve { align-items: center; border-radius: 0.45rem; color: var(--foreground); display: flex; font-size: 0.85rem; min-height: 2.9rem; padding: 0.75rem 0.85rem; }
+  .mobileLink:hover, .mobileLink:focus-visible { background: var(--muted); }
   .mobileReserve { background: var(--primary); color: var(--primary-foreground); justify-content: center; margin-top: 0.35rem; text-align: center; }
 }
