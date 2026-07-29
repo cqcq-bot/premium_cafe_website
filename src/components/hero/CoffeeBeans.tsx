@@ -15,10 +15,9 @@ type BeanStyle = React.CSSProperties & Record<`--${string}`, string | number>;
 export function CoffeeBeans({ x, y, scrollProgress }: CoffeeBeansProps) {
   const spread = useTransform(scrollProgress, [0, 0.85], [0, 1]);
   const opacity = useTransform(scrollProgress, [0, 0.72, 1], [1, 0.3, 0]);
-  const blur = useTransform(scrollProgress, (value) => `blur(${value * 5}px)`);
 
   return (
-    <motion.div className={styles.beans} style={{ x, y, opacity, filter: blur, "--bean-spread": spread } as unknown as BeanStyle}>
+    <motion.div className={styles.beans} style={{ x, y, opacity, "--bean-spread": spread } as unknown as BeanStyle}>
       {beans.map(([left, top, scale, opacity, delay], index) => {
         const style: BeanStyle = {
           "--bean-left": `${left}%`, "--bean-top": `${top}%`, "--bean-scale": scale,

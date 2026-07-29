@@ -7,7 +7,15 @@ export function SmoothScroll({ children }: PropsWithChildren) {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const lenis = new Lenis({ lerp: 0.1, smoothWheel: true, syncTouch: false });
+    // Keep desktop wheel input fully native. Lenis' wheel interpolation adds
+    // perceptible catch-up even with an aggressive lerp value.
+    if (window.matchMedia("(pointer: fine)").matches) return;
+
+    const lenis = new Lenis({
+      lerp: 0.1,
+      smoothWheel: true,
+      syncTouch: false,
+    });
     let frame = 0;
 
     const raf = (time: number) => {
