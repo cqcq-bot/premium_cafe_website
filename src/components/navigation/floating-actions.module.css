@@ -1,0 +1,7 @@
+.actions { bottom: calc(1.25rem + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 0.65rem; position: fixed; right: 1.25rem; z-index: 35; }
+.action { align-items: center; border: 1px solid color-mix(in srgb, var(--brand-light) 28%, transparent); border-radius: 50%; box-shadow: 0 0.8rem 1.8rem color-mix(in srgb, var(--brand-ink-strong) 16%, transparent); color: var(--brand-light); display: inline-flex; height: 3.15rem; justify-content: center; transition: transform var(--duration-fast) var(--ease-standard), opacity var(--duration-fast) var(--ease-standard), visibility var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard); width: 3.15rem; }
+.action:hover { box-shadow: 0 1rem 2rem color-mix(in srgb, var(--brand-ink-strong) 22%, transparent); transform: translateY(-3px); }
+.whatsapp { background: var(--brand-ink-soft); }
+.backToTop { background: var(--brand-dark); cursor: pointer; opacity: 0; pointer-events: none; visibility: hidden; }
+.backToTop.visible { opacity: 1; pointer-events: auto; visibility: visible; }
+@media (max-width: 47.99rem) { .actions { bottom: calc(1rem + env(safe-area-inset-bottom)); right: 1rem; } .action { height: 3rem; width: 3rem; } }

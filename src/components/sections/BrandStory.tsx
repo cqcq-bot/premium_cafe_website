@@ -5,5 +5,5 @@ import { PhilosophySection } from "./PhilosophySection";
 import { SignatureCollection } from "./SignatureCollection";
 
 export function BrandStory() {
-  return <><SignatureCollection /><PhilosophySection /><CraftsmanshipSection /><FeaturedMenu /><CustomerMoments /></>;
+  return <><PhilosophySection /><SignatureCollection /><CraftsmanshipSection /><FeaturedMenu /><CustomerMoments /></>;
 }

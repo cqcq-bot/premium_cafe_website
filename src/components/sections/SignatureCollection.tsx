@@ -1,6 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 
-import { signatureDrinks } from "@/constants/brand-story";
+import { brand } from "@/config/brand";
 
 import { Reveal } from "@/components/animations/Reveal";
 import { MotionHover, MotionParallax } from "@/components/motion";
@@ -8,15 +10,15 @@ import styles from "./brand-story.module.css";
 
 export function SignatureCollection() {
   return (
-    <section className={styles.collection} id="menu" aria-labelledby="collection-heading">
+    <section className={styles.collection} id="signature-menu" aria-labelledby="collection-heading">
       <div className={styles.sectionShell}>
         <Reveal className={styles.sectionIntro}>
-          <p className={styles.eyebrow}>Signature collection</p>
-          <h2 id="collection-heading">A few things<br /><em>worth lingering over.</em></h2>
-          <p className={styles.introCopy}>A small selection of our daily rituals. Made slowly, served without rush.</p>
+          <p className={styles.eyebrow}>{brand.signatureMenu.eyebrow}</p>
+          <h2 id="collection-heading">{brand.signatureMenu.title}<br /><em>{brand.signatureMenu.emphasis}</em></h2>
+          <p className={styles.introCopy}>{brand.signatureMenu.intro}</p>
         </Reveal>
         <div className={styles.drinkGrid}>
-          {signatureDrinks.map((drink, index) => (
+          {brand.signatureMenu.items.map((drink, index) => (
             <Reveal delay={index * 0.06} key={drink.name}>
               <MotionHover><article className={styles.drinkCard}>
                 <div className={styles.drinkImage}><MotionParallax className={styles.imageParallax} distance={9}><Image src={drink.image} alt={drink.imageAlt} fill sizes="(max-width: 768px) 88vw, 23vw" /></MotionParallax></div>
@@ -25,6 +27,7 @@ export function SignatureCollection() {
             </Reveal>
           ))}
         </div>
+        <Link className={styles.collectionLink} href="#experience-menu">{brand.signatureMenu.fullMenuLabel}<ArrowUpRight aria-hidden="true" size={16} /></Link>
       </div>
     </section>
   );

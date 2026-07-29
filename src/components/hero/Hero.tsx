@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 
+import { brand } from "@/config/brand";
 import { useHeroScroll } from "@/hooks/useHeroScroll";
 
 import { HeroBackground } from "./HeroBackground";
@@ -16,11 +17,11 @@ export function Hero() {
   const { contentY, contentOpacity, scrollProgress } = useHeroScroll(heroRef);
 
   return (
-    <section className={styles.hero} ref={heroRef} aria-labelledby="hero-heading">
+    <section className={styles.hero} id="home" ref={heroRef} aria-labelledby="hero-heading">
       <HeroBackground />
       <div className={styles.heroInner}>
         <HeroContent y={contentY} opacity={contentOpacity} />
-        <div className={styles.coffeeStage} aria-label="Coffee cup illustration"><HeroCoffee scrollProgress={scrollProgress} /></div>
+        <div className={styles.coffeeStage} role="img" aria-label={brand.hero.coffeeStageLabel}><HeroCoffee scrollProgress={scrollProgress} /></div>
       </div>
       <InfoCard />
       <ScrollIndicator />

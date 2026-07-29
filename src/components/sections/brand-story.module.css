@@ -1,72 +1,87 @@
 .sectionShell { margin: 0 auto; max-width: 76rem; padding: 8rem 2rem; width: 100%; }
-.eyebrow { color: #92735a; font-size: 0.67rem; font-weight: 700; letter-spacing: 0.16em; margin-bottom: 1.35rem; text-transform: uppercase; }
-.sectionIntro h2, .philosophy h2, .craftHeader h2, .menuHeader h2, .momentsHeader h2 { color: #3c2c21; font-family: var(--font-heading); font-size: clamp(2.7rem, 5.2vw, 5.2rem); font-weight: 400; letter-spacing: -0.025em; line-height: 0.98; margin: 0; }
-.sectionIntro h2 em, .philosophy h2 em, .craftHeader h2 em, .menuHeader h2 em, .momentsHeader h2 em { color: #866548; font-style: italic; }
-.introCopy, .philosophyCopy, .craftLead, .menuLead { color: #756457; font-size: 0.98rem; line-height: 1.7; }
+.eyebrow { color: var(--brand-accent); font-size: 0.67rem; font-weight: 700; letter-spacing: 0.16em; margin-bottom: 1.35rem; text-transform: uppercase; }
+.sectionIntro h2, .philosophy h2, .craftHeader h2, .menuHeader h2, .momentsHeader h2 { color: var(--brand-ink); font-family: var(--font-heading); font-size: 4.8rem; font-weight: 400; letter-spacing: -0.025em; line-height: 0.98; margin: 0; }
+.sectionIntro h2 em, .philosophy h2 em, .craftHeader h2 em, .menuHeader h2 em, .momentsHeader h2 em { color: var(--brand-accent); font-style: italic; }
+.introCopy, .philosophyCopy, .craftLead, .menuLead { color: var(--brand-muted); font-size: 0.98rem; line-height: 1.7; }
 
-.collection { background: #f4eee6; }
+.collection { background: var(--brand-background); }
 .sectionIntro { align-items: end; display: grid; grid-template-columns: 1.1fr 0.9fr; margin-bottom: 4rem; }
 .sectionIntro .eyebrow { grid-column: 1 / -1; }
 .introCopy { justify-self: end; margin: 0 0 0.25rem; max-width: 18rem; }
 .drinkGrid { display: grid; gap: 1.25rem; grid-template-columns: repeat(4, 1fr); }
 .drinkCard { cursor: default; transition: box-shadow var(--duration-normal) var(--ease-standard); }
-.drinkCard:hover { box-shadow: 0 1rem 2rem rgba(72, 43, 25, 0.1); }
-.drinkImage { aspect-ratio: 0.78; background: #d9c8b8; overflow: hidden; position: relative; }
+.drinkCard:hover { box-shadow: 0 1rem 2rem color-mix(in srgb, var(--brand-ink-strong) 10%, transparent); }
+.drinkImage { aspect-ratio: 0.78; background: var(--brand-surface-soft); overflow: hidden; position: relative; }
 .imageParallax { height: 116%; inset: -8%; position: absolute; width: 116%; }
 .imageParallax img { object-fit: cover; }
 .drinkImage img { object-fit: cover; transition: transform var(--duration-slow) var(--ease-standard), filter var(--duration-slow) var(--ease-standard); }
 .drinkCard:hover .drinkImage img { filter: saturate(1.08); transform: scale(1.045); }
+.collectionLink { align-items: center; border-bottom: 1px solid var(--brand-accent-light); color: var(--brand-accent); display: inline-flex; font-size: 0.78rem; gap: 0.55rem; margin-top: 3rem; min-height: 2.75rem; padding-bottom: 0.4rem; transition: color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard); }
+.collectionLink:hover { border-color: var(--brand-ink); color: var(--brand-ink); transform: translateX(3px); }
 .cardMeta { align-items: start; display: flex; gap: 1rem; justify-content: space-between; padding-top: 1rem; }
-.cardMeta h3 { color: #433227; font-family: var(--font-heading); font-size: 1.28rem; font-weight: 400; margin: 0 0 0.4rem; }
-.cardMeta p { color: #806f60; font-size: 0.78rem; line-height: 1.55; margin: 0; max-width: 12rem; }
-.cardMeta > span { color: #806147; font-size: 0.75rem; padding-top: 0.2rem; }
+.cardMeta h3 { color: var(--brand-ink); font-family: var(--font-heading); font-size: 1.28rem; font-weight: 400; margin: 0 0 0.4rem; }
+.cardMeta p { color: var(--brand-muted); font-size: 0.78rem; line-height: 1.55; margin: 0; max-width: 12rem; }
+.cardMeta > span { color: var(--brand-accent); font-size: 0.75rem; padding-top: 0.2rem; }
 
-.philosophy { background: #ded0c0; }
+.philosophy { background: var(--brand-surface-deep); }
 .philosophyGrid { display: grid; gap: 3rem; grid-template-columns: 0.7fr 1.3fr; }
 .philosophyGrid > div { max-width: 43rem; }
 .philosophyCopy { max-width: 29rem; margin: 2rem 0 0 14%; }
 .philosophyCopy + .philosophyCopy { margin-top: 1rem; }
 
-.craftsmanship { background: #31271f; color: #f2e7db; }
+.craftsmanship { background: var(--brand-dark); color: var(--brand-dark-text); }
 .craftHeader { align-items: end; display: grid; grid-template-columns: 1fr 0.6fr; margin-bottom: 6rem; }
-.craftHeader h2 { color: #f2e7db; }
-.craftHeader h2 em { color: #cda984; }
-.craftHeader .eyebrow { color: #cda984; }
-.craftLead { color: #c2aea0; justify-self: end; margin: 0 0 0.4rem; max-width: 18rem; }
+.craftHeader h2 { color: var(--brand-dark-text); }
+.craftHeader h2 em { color: var(--brand-accent-light); }
+.craftHeader .eyebrow { color: var(--brand-accent-light); }
+.craftLead { color: var(--brand-dark-muted); justify-self: end; margin: 0 0 0.4rem; max-width: 18rem; }
 .craftTimeline { display: grid; grid-template-columns: repeat(4, 1fr); }
 .craftStep { min-height: 13rem; padding-right: 2rem; position: relative; }
-.stepNumber { color: #cda984; display: block; font-size: 0.67rem; letter-spacing: 0.1em; margin-bottom: 4.4rem; }
-.craftStep h3 { color: #f2e7db; font-family: var(--font-heading); font-size: 1.7rem; font-weight: 400; margin: 0 0 0.7rem; }
-.craftStep p { color: #b7a49a; font-size: 0.84rem; line-height: 1.6; margin: 0; max-width: 13rem; }
-.stepLine { background: #715646; height: 1px; left: 1.9rem; position: absolute; right: 0.8rem; top: 0.25rem; }
+.stepNumber { color: var(--brand-accent-light); display: block; font-size: 0.67rem; letter-spacing: 0.1em; margin-bottom: 4.4rem; }
+.craftStep h3 { color: var(--brand-dark-text); font-family: var(--font-heading); font-size: 1.7rem; font-weight: 400; margin: 0 0 0.7rem; }
+.craftStep p { color: var(--brand-dark-muted); font-size: 0.84rem; line-height: 1.6; margin: 0; max-width: 13rem; }
+.stepLine { background: var(--brand-border-deep); height: 1px; left: 1.9rem; position: absolute; right: 0.8rem; top: 0.25rem; }
 
-.menu { background: #f4eee6; }
+.menu { background: var(--brand-background); }
 .menuHeader { align-items: end; display: grid; grid-template-columns: 1fr 0.6fr; margin-bottom: 4.5rem; }
 .menuLead { justify-self: end; margin: 0 0 0.35rem; max-width: 18rem; }
-.categoryList { border-top: 1px solid #d5c5b5; }
-.category { align-items: center; border-bottom: 1px solid #d5c5b5; color: #413126; display: grid; gap: 1.5rem; grid-template-columns: 3rem 1fr 1fr auto; padding: 1.45rem 0; transition: color var(--duration-fast) var(--ease-standard), padding var(--duration-normal) var(--ease-standard); }
-.category:hover { color: #9a6f4d; padding-inline: 0.7rem; }
-.categoryCount { color: #9b7d65; font-size: 0.67rem; }
-.categoryName { font-family: var(--font-heading); font-size: clamp(1.7rem, 3vw, 2.8rem); }
-.categoryDetail { color: #806f60; font-size: 0.8rem; }
+.categoryList { border-top: 1px solid var(--brand-border); }
+.category { align-items: center; border-bottom: 1px solid var(--brand-border); color: var(--brand-ink); display: grid; gap: 1.5rem; grid-template-columns: 3rem 1fr 1fr auto; padding: 1.45rem 0; transition: color var(--duration-fast) var(--ease-standard), padding var(--duration-normal) var(--ease-standard); }
+.category:hover { color: var(--brand-accent); padding-inline: 0.7rem; }
+.categoryCount { color: var(--brand-muted-soft); font-size: 0.67rem; }
+.categoryName { font-family: var(--font-heading); font-size: 2.6rem; }
+.categoryDetail { color: var(--brand-muted); font-size: 0.8rem; }
 .categoryArrow { font-size: 1.25rem; transition: transform var(--duration-fast) var(--ease-standard); }
 .category:hover .categoryArrow { transform: translate(3px, -3px); }
 
-.moments { background: #e9dfd3; }
+.moments { background: var(--brand-surface-warm); }
 .momentsHeader { align-items: end; display: flex; justify-content: space-between; margin-bottom: 4rem; }
 .momentsHeader .eyebrow { align-self: start; }
+.galleryLead { color: var(--brand-muted); font-size: 0.95rem; line-height: 1.7; margin: 0 0 0.3rem; max-width: 20rem; }
 .momentGrid { display: grid; gap: 1rem; grid-template-columns: 1.25fr 0.75fr 0.75fr 1.1fr; grid-template-rows: 13rem 15rem; }
-.moment { background: #c7b3a0; margin: 0; overflow: hidden; position: relative; }
+.moment { background: var(--brand-surface-soft); border: 0; cursor: zoom-in; margin: 0; overflow: hidden; padding: 0; position: relative; text-align: left; }
 .moment img { object-fit: cover; transition: filter var(--duration-slow) var(--ease-standard), transform var(--duration-slow) var(--ease-standard); }
 .moment:hover img { filter: saturate(1.08); transform: scale(1.04); }
-.moment figcaption { bottom: 1rem; color: #fffaf3; font-size: 0.68rem; left: 1rem; letter-spacing: 0.12em; opacity: 0; position: absolute; text-transform: uppercase; transform: translateY(0.4rem); transition: opacity var(--duration-normal) var(--ease-standard), transform var(--duration-normal) var(--ease-standard); z-index: 1; }
-.moment::after { background: linear-gradient(transparent, rgba(39, 25, 16, 0.55)); content: ""; inset: 0; opacity: 0; position: absolute; transition: opacity var(--duration-normal) var(--ease-standard); }
-.moment:hover::after, .moment:hover figcaption { opacity: 1; }
-.moment:hover figcaption { transform: translateY(0); }
+.momentOverlay { background: linear-gradient(transparent, color-mix(in srgb, var(--brand-dark) 55%, transparent)); inset: 0; opacity: 0; position: absolute; transition: opacity var(--duration-normal) var(--ease-standard); }
+.momentCaption { bottom: 1rem; color: var(--brand-light); font-size: 0.68rem; left: 1rem; letter-spacing: 0.12em; opacity: 0; position: absolute; text-transform: uppercase; transform: translateY(0.4rem); transition: opacity var(--duration-normal) var(--ease-standard), transform var(--duration-normal) var(--ease-standard); z-index: 1; }
+.moment:hover .momentOverlay, .moment:focus-visible .momentOverlay, .moment:hover .momentCaption, .moment:focus-visible .momentCaption { opacity: 1; }
+.moment:hover .momentCaption, .moment:focus-visible .momentCaption { transform: translateY(0); }
 .moment1 { grid-row: span 2; }
 .moment2 { grid-column: span 2; }
 
+.lightboxBackdrop { align-items: center; background: color-mix(in srgb, var(--brand-dark) 84%, transparent); display: flex; inset: 0; justify-content: center; padding: 1.25rem; position: fixed; z-index: 60; }
+.lightbox { background: var(--brand-surface); box-shadow: 0 2rem 5rem color-mix(in srgb, var(--brand-dark) 28%, transparent); max-height: calc(100dvh - 2.5rem); max-width: 72rem; overflow: hidden; width: min(100%, 70rem); }
+.lightboxImage { aspect-ratio: 1.65; background: var(--brand-surface-soft); min-height: 15rem; position: relative; }
+.lightboxImage img { object-fit: cover; }
+.lightboxBar { align-items: center; display: flex; justify-content: space-between; padding: 1rem 1.15rem 1.1rem; }
+.lightboxEyebrow { color: var(--brand-muted-soft); font-size: 0.63rem; letter-spacing: 0.13em; margin: 0 0 0.25rem; text-transform: uppercase; }
+.lightboxBar h3 { color: var(--brand-ink); font-family: var(--font-heading); font-size: 1.45rem; font-weight: 400; margin: 0; }
+.lightboxControls { display: flex; gap: 0.45rem; }
+.lightboxControls button { align-items: center; background: transparent; border: 1px solid var(--brand-border-soft); border-radius: 50%; color: var(--brand-ink-soft); cursor: pointer; display: inline-flex; height: 2.75rem; justify-content: center; padding: 0; transition: background-color var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard); width: 2.75rem; }
+.lightboxControls button:hover { background: var(--brand-surface-muted); transform: translateY(-2px); }
+
 @media (max-width: 63.99rem) {
+  .sectionIntro h2, .philosophy h2, .craftHeader h2, .menuHeader h2, .momentsHeader h2 { font-size: 4rem; }
   .drinkGrid { grid-template-columns: repeat(2, 1fr); row-gap: 2.5rem; }
   .craftTimeline { gap: 2rem 0; grid-template-columns: repeat(2, 1fr); }
   .craftStep:nth-child(2) .stepLine { display: none; }
@@ -74,6 +89,7 @@
 }
 @media (max-width: 47.99rem) {
   .sectionShell { padding: 5.5rem 1.5rem; }
+  .sectionIntro h2, .philosophy h2, .craftHeader h2, .menuHeader h2, .momentsHeader h2 { font-size: 3.25rem; }
   .sectionIntro, .philosophyGrid, .craftHeader, .menuHeader { display: block; }
   .sectionIntro .introCopy, .craftLead, .menuLead { margin: 1.7rem 0 0; max-width: 23rem; }
   .drinkGrid { grid-template-columns: 1fr; }
@@ -81,16 +97,22 @@
   .philosophyCopy { margin-left: 0; }
   .craftHeader { margin-bottom: 4rem; }
   .craftTimeline { display: block; }
-  .craftStep { border-top: 1px solid #715646; min-height: 0; padding: 1.5rem 0 1.7rem; }
+  .craftStep { border-top: 1px solid var(--brand-border-deep); min-height: 0; padding: 1.5rem 0 1.7rem; }
   .stepNumber { margin-bottom: 1.4rem; }
   .stepLine { display: none; }
   .category { gap: 0.7rem; grid-template-columns: 2rem 1fr auto; }
   .categoryDetail { display: none; }
   .categoryName { font-size: 2rem; }
   .momentsHeader { display: block; }
+  .galleryLead { margin-top: 1.7rem; max-width: 23rem; }
   .momentGrid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 14rem 10rem 12rem; }
   .moment1 { grid-row: span 1; }
   .moment2 { grid-column: span 2; }
   .moment3 { grid-column: span 1; }
   .moment4 { grid-column: span 1; }
+  .lightboxBackdrop { padding: 0.75rem; }
+  .lightbox { max-height: calc(100dvh - 1.5rem); }
+  .lightboxImage { aspect-ratio: 0.92; min-height: 16rem; }
+  .lightboxBar { align-items: flex-start; gap: 1rem; }
+  .lightboxControls { flex-wrap: wrap; justify-content: flex-end; }
 }

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Minus, Plus } from "lucide-react";
 
-import { faqItems } from "@/constants/customer-experience";
+import { brand } from "@/config/brand";
 import { Reveal } from "@/components/animations/Reveal";
 import styles from "./experience.module.css";
 
@@ -14,9 +14,9 @@ export function FAQSection() {
     <section className={styles.faq} id="faq" aria-labelledby="faq-heading">
       <div className={styles.experienceShell}>
         <Reveal className={styles.faqGrid}>
-          <div><p className={styles.eyebrow}>A few questions</p><h2 id="faq-heading">Before you<br /><em>arrive.</em></h2></div>
+          <div><p className={styles.eyebrow}>{brand.faq.eyebrow}</p><h2 id="faq-heading">{brand.faq.title}<br /><em>{brand.faq.emphasis}</em></h2></div>
           <div className={styles.faqList}>
-            {faqItems.map((item, index) => {
+            {brand.faq.items.map((item, index) => {
               const isOpen = openIndex === index;
               const buttonId = `faq-question-${index}`;
               const answerId = `faq-answer-${index}`;

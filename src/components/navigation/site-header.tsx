@@ -2,20 +2,17 @@
 
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { cn } from "@/utils/cn";
+import { brand } from "@/config/brand";
 import styles from "./site-header.module.css";
-
-const navigation = [
-  { label: "Menu", href: "#experience-menu" },
-  { label: "Our story", href: "#story" },
-  { label: "Visit", href: "#visit-us" },
-];
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 24);
@@ -24,22 +21,44 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const firstLink = mobileMenuRef.current?.querySelector<HTMLAnchorElement>("a");
+    firstLink?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setMenuOpen(false);
+      menuButtonRef.current?.focus();
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [menuOpen]);
+
+  const closeMobileMenu = () => {
+    setMenuOpen(false);
+    menuButtonRef.current?.focus();
+  };
+
   return (
     <nav className={cn(styles.header, scrolled && styles.scrolled)} aria-label="Primary navigation">
-      <Link className={styles.wordmark} href="/" aria-label="Premium Cafe home">
-        <span className={styles.mark} aria-hidden="true">P</span>
-        <span>Premium Cafe</span>
+      <Link className={styles.wordmark} href="#home" aria-label={brand.identity.logo.alt}>
+        <span className={styles.mark} aria-hidden="true">{brand.identity.logo.mark}</span>
+        <span>{brand.identity.logo.wordmark}</span>
       </Link>
 
       <div className={styles.desktopLinks}>
-        {navigation.map((item) => (
+        {brand.navigation.links.map((item) => (
           <Link className={styles.link} href={item.href} key={item.href}>{item.label}</Link>
         ))}
       </div>
 
-      <Link className={styles.reserveLink} href="#reserve">Reserve a table</Link>
+      <Link className={styles.reserveLink} href={brand.navigation.cta.href}>{brand.navigation.cta.label}</Link>
 
       <button
+        ref={menuButtonRef}
         className={styles.menuButton}
         type="button"
         aria-expanded={menuOpen}
@@ -50,11 +69,11 @@ export function SiteHeader() {
         {menuOpen ? <X size={19} strokeWidth={1.5} /> : <Menu size={19} strokeWidth={1.5} />}
       </button>
 
-      <div className={cn(styles.mobileMenu, menuOpen && styles.mobileMenuOpen)} id="mobile-navigation" aria-hidden={!menuOpen}>
-        {navigation.map((item) => (
-          <Link className={styles.mobileLink} href={item.href} key={item.href} onClick={() => setMenuOpen(false)}>{item.label}</Link>
+      <div ref={mobileMenuRef} className={cn(styles.mobileMenu, menuOpen && styles.mobileMenuOpen)} id="mobile-navigation" aria-hidden={!menuOpen} inert={!menuOpen}>
+        {brand.navigation.links.map((item) => (
+          <Link className={styles.mobileLink} href={item.href} key={item.href} onClick={closeMobileMenu}>{item.label}</Link>
         ))}
-        <Link className={styles.mobileReserve} href="#reserve" onClick={() => setMenuOpen(false)}>Reserve a table</Link>
+        <Link className={styles.mobileReserve} href={brand.navigation.cta.href} onClick={closeMobileMenu}>{brand.navigation.cta.label}</Link>
       </div>
     </nav>
   );

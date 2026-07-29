@@ -96,6 +96,7 @@
 @layer base {
   * { @apply border-border outline-ring/50; }
   html { @apply font-sans; scroll-behavior: smooth; }
+  section[id] { scroll-margin-top: 6rem; }
   body {
     @apply bg-background text-foreground;
     min-width: 320px;
@@ -125,13 +126,17 @@
   .layout-stack--align-end { align-items: flex-end; }
   .layout-stack--align-stretch { align-items: stretch; }
   .type-eyebrow { color: var(--muted-foreground); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.12em; line-height: 1.4; text-transform: uppercase; }
-  .type-heading { font-family: var(--font-heading); font-size: clamp(1.75rem, 4vw, 3rem); font-weight: 500; line-height: 1.08; }
+  .type-heading { font-family: var(--font-heading); font-size: 3rem; font-weight: 500; line-height: 1.08; }
   .type-body { color: var(--muted-foreground); font-size: 1rem; line-height: 1.65; }
   .type-caption { color: var(--muted-foreground); font-size: 0.75rem; line-height: 1.5; }
 }
 
 @media (min-width: 48rem) {
   .layout-container { width: min(100% - 4rem, 76rem); }
+}
+
+@media (max-width: 47.99rem) {
+  .type-heading { font-size: 2rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,9 +1,10 @@
-import { Coffee, Gem, Armchair } from "lucide-react";
+import { Coffee, Leaf, MapPin } from "lucide-react";
 
+import { brand } from "@/config/brand";
 import styles from "./hero.module.css";
 
-const features = [{ Icon: Gem, title: "Premium Beans", copy: "100% Arabica" }, { Icon: Coffee, title: "Freshly Brewed", copy: "Everyday" }, { Icon: Armchair, title: "Cozy Place", copy: "Warm & Relaxing" }];
+const icons = [Coffee, Leaf, MapPin] as const;
 
 export function InfoCard() {
-  return <aside className={styles.infoCard} aria-label="Cafe highlights">{features.map(({ Icon, title, copy }) => <div className={styles.infoItem} key={title}><Icon aria-hidden="true" size={28} strokeWidth={1.35} /><strong>{title}</strong><span>{copy}</span></div>)}</aside>;
+  return <aside className={styles.infoCard} aria-label={brand.hero.highlightsLabel}>{brand.hero.highlights.map(({ title, copy }, index) => { const Icon = icons[index] ?? Coffee; return <div className={styles.infoItem} key={title}><Icon aria-hidden="true" size={28} strokeWidth={1.35} /><strong>{title}</strong><span>{copy}</span></div>; })}</aside>;
 }

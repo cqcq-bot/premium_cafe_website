@@ -1,5 +1,6 @@
-import { motion, type MotionValue } from "framer-motion";
+import { motion, type MotionValue, useReducedMotion } from "framer-motion";
 
+import { brand } from "@/config/brand";
 import { motionTransition } from "@/utils/motion";
 
 import styles from "./hero.module.css";
@@ -9,11 +10,13 @@ import { ReviewCard } from "./ReviewCard";
 type HeroContentProps = { y: MotionValue<number>; opacity: MotionValue<number> };
 
 export function HeroContent({ y, opacity }: HeroContentProps) {
+  const reduceMotion = useReducedMotion();
+
   return (
-    <motion.div className={styles.content} initial={{ filter: "blur(7px)" }} animate={{ filter: "blur(0px)" }} transition={motionTransition} style={{ y, opacity }}>
-      <p className={styles.eyebrow}>CQ Studio</p>
-      <h1 id="hero-heading">Crafted for<br /><em>Coffee Lovers</em></h1>
-      <p className={styles.subheadline}>Premium beans, rich flavors, and cozy moments.<br />Experience coffee the way it should be.</p>
+    <motion.div className={styles.content} initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={reduceMotion ? undefined : { opacity: 1, y: 0 }} transition={motionTransition} style={reduceMotion ? undefined : { y, opacity }}>
+      <p className={styles.eyebrow}>{brand.hero.eyebrow}</p>
+      <h1 id="hero-heading">{brand.hero.title}<br /><em>{brand.hero.emphasis}</em></h1>
+      <p className={styles.subheadline}>{brand.hero.description}</p>
       <HeroButtons />
       <ReviewCard />
     </motion.div>
