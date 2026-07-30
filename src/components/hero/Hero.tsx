@@ -17,7 +17,7 @@ export function Hero() {
   const { contentY, contentOpacity, scrollProgress } = useHeroScroll(heroRef);
 
   return (
-    <section className={styles.hero} id="home" ref={heroRef} aria-labelledby="hero-heading">
+    <section className={styles.hero} id="home" data-loading-hero ref={heroRef} aria-labelledby="hero-heading">
       <HeroBackground />
       <div className={styles.heroInner}>
         <HeroContent y={contentY} opacity={contentOpacity} />

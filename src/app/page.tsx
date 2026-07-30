@@ -5,6 +5,7 @@ import { BrandStory } from "@/components/sections";
 import { CustomerExperience } from "@/components/experience";
 import { SiteFooter } from "@/components/navigation/site-footer";
 import { brand } from "@/config/brand";
+import { LoadingExperience } from "@/components/loading";
 
 const siteUrl = brand.seo.siteUrl;
 
@@ -46,10 +47,12 @@ const structuredData = {
 };
 
 export default function Home() {
-  return <AppShell header={<SiteHeader />} footer={<SiteFooter />}>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-    <Hero />
-    <BrandStory />
-    <CustomerExperience />
-  </AppShell>;
+  return <LoadingExperience>
+    <AppShell header={<SiteHeader />} footer={<SiteFooter />}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+      <Hero />
+      <BrandStory />
+      <CustomerExperience />
+    </AppShell>
+  </LoadingExperience>;
 }
