@@ -1,8 +1,9 @@
-.experienceShell { margin: 0 auto; max-width: 80rem; padding: 7.5rem 2rem; width: 100%; }
+.experienceShell { margin: 0 auto; max-width: 80rem; padding: 7.5rem 2rem; position: relative; width: 100%; z-index: 1; }
 .eyebrow { color: var(--brand-muted-soft); font-size: 0.67rem; font-weight: 700; letter-spacing: 0.16em; margin-bottom: 1.25rem; text-transform: uppercase; }
 .experienceIntro h2, .reservation h2, .visit h2, .reviews h2, .faq h2 { color: var(--brand-ink); font-family: var(--font-heading); font-size: 5rem; font-weight: 400; letter-spacing: -0.025em; line-height: 0.96; margin: 0; }
 .experienceIntro h2 em, .reservation h2 em, .visit h2 em, .reviews h2 em, .faq h2 em { color: var(--brand-accent); font-style: italic; }
-.menuExperience { background: var(--brand-menu-background); }
+.menuExperience { background: var(--brand-menu-background); position: relative; }
+.menuExperience::before { background: linear-gradient(180deg, var(--brand-surface-warm) 0%, var(--brand-menu-background) 100%); content: ""; height: clamp(2.5rem, 5vw, 4rem); inset: 0 0 auto; pointer-events: none; position: absolute; }
 .experienceIntro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.58fr); margin-bottom: 3.5rem; }
 .experienceIntro > p:last-child { align-self: end; color: var(--brand-muted); font-size: 0.95rem; line-height: 1.7; margin: 0 0 0.25rem; max-width: 20rem; }
 .menuToolbar { align-items: center; border-bottom: 1px solid var(--brand-border); display: flex; gap: 1rem; justify-content: space-between; margin-bottom: 0; padding-bottom: 1rem; }
@@ -47,7 +48,8 @@
 .menuPrice { color: var(--brand-accent); flex: 0 0 auto; font-size: 0.75rem; line-height: 1.4; max-width: 8rem; padding-top: 0.25rem; text-align: right; }
 .menuEmpty { color: var(--brand-muted); font-size: 0.95rem; margin: 2rem 0 0; }
 
-.reservation { background: var(--brand-surface-soft); }
+.reservation { background: var(--brand-surface-soft); position: relative; }
+.reservation::before { background: linear-gradient(180deg, var(--brand-surface) 0%, var(--brand-surface-soft) 100%); content: ""; height: clamp(2.5rem, 5vw, 4rem); inset: 0 0 auto; pointer-events: none; position: absolute; }
 .reservationGrid, .visitGrid, .faqGrid { display: grid; gap: 6rem; grid-template-columns: 0.8fr 1.2fr; }
 .reservationCopy { color: var(--brand-muted); font-size: 0.96rem; line-height: 1.7; margin: 2rem 0 0 10%; max-width: 17rem; }
 .reservationForm { background: color-mix(in srgb, var(--brand-light) 58%, transparent); border: 1px solid color-mix(in srgb, var(--brand-ink-soft) 14%, transparent); border-radius: 0.35rem; padding: clamp(1.5rem, 4vw, 3.2rem); }
@@ -60,7 +62,8 @@
 .formSubmit:hover { background: var(--brand-accent); transform: translateY(-2px); }
 .formStatus { color: var(--brand-muted); font-size: 0.72rem; line-height: 1.5; margin: 1.2rem 0 0; }
 
-.visit { background: var(--brand-surface); }
+.visit { background: var(--brand-surface); position: relative; }
+.visit::before { background: linear-gradient(180deg, var(--brand-reviews-background) 0%, var(--brand-surface) 100%); content: ""; height: clamp(2.5rem, 5vw, 4rem); inset: 0 0 auto; pointer-events: none; position: absolute; }
 .visitGrid { grid-template-columns: 0.7fr 1.3fr; }
 .visitDetails { display: grid; gap: 2rem; grid-template-columns: 0.8fr 0.8fr 1.4fr; }
 .visitLead { color: var(--brand-muted); font-size: 0.95rem; line-height: 1.7; margin: 2rem 0 0 10%; max-width: 19rem; }
@@ -80,7 +83,8 @@
 .contactButton + .contactButton { background: transparent; color: var(--brand-ink-soft) !important; }
 .contactButton + .contactButton:hover { background: var(--brand-surface-muted); }
 
-.reviews { background: var(--brand-reviews-background); }
+.reviews { background: var(--brand-reviews-background); position: relative; }
+.reviews::before { background: linear-gradient(180deg, var(--brand-menu-background) 0%, var(--brand-reviews-background) 100%); content: ""; height: clamp(2.5rem, 5vw, 4rem); inset: 0 0 auto; pointer-events: none; position: absolute; }
 .reviewsHeader { align-items: end; display: grid; gap: 5rem; grid-template-columns: 0.95fr 1.05fr; margin-bottom: 4rem; }
 .reviewsLead { color: var(--brand-muted); font-size: 0.95rem; line-height: 1.7; margin: 2rem 0 0 10%; max-width: 21rem; }
 .reviewStats { display: grid; grid-template-columns: 1fr 1fr; position: relative; }
@@ -99,7 +103,8 @@
 .reviewsLink { align-items: center; border-bottom: 1px solid var(--brand-accent-light); color: var(--brand-accent); display: inline-flex; font-size: 0.75rem; gap: 0.6rem; margin-top: 2.5rem; min-height: 2.75rem; padding-bottom: 0.35rem; }
 .reviewsLink span { font-size: 1rem; }
 
-.faq { background: var(--brand-surface-muted); }
+.faq { background: var(--brand-surface-muted); position: relative; }
+.faq::before { background: linear-gradient(180deg, var(--brand-surface-soft) 0%, var(--brand-surface-muted) 100%); content: ""; height: clamp(2.5rem, 5vw, 4rem); inset: 0 0 auto; pointer-events: none; position: absolute; }
 .faqGrid { grid-template-columns: 0.75fr 1.25fr; }
 .faqList { border-top: 1px solid var(--brand-border-soft); }
 .faqItem { border-bottom: 1px solid var(--brand-border-soft); }

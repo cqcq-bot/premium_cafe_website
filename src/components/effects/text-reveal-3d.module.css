@@ -1,0 +1,4 @@
+.reveal { display: inline; perspective: 1200px; }
+.wordWrap { display: inline-block; overflow: hidden; padding-bottom: 0.08em; vertical-align: bottom; }
+.word { display: inline-block; will-change: transform, opacity; }
+@media (prefers-reduced-motion: reduce) { .word { opacity: 1 !important; transform: none !important; } }

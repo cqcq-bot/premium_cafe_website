@@ -1,0 +1,4 @@
+.glowCard { isolation: isolate; position: relative; }
+.glowBorder { background: radial-gradient(260px circle at var(--glow-x, 50%) var(--glow-y, 50%), color-mix(in srgb, var(--brand-accent-warm, var(--accent)) 65%, transparent), transparent 70%); border-radius: inherit; inset: 0; opacity: 0; padding: 1.5px; pointer-events: none; position: absolute; transition: opacity 320ms var(--ease-standard, ease); -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; z-index: 2; }
+.glowCard:hover .glowBorder, .glowCard:focus-within .glowBorder { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .glowBorder { transition: none; } }

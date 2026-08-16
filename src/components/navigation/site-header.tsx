@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
 import { cn } from "@/utils/cn";
@@ -11,8 +12,10 @@ import styles from "./site-header.module.css";
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [hoveredLink, setHoveredLink] = useState<string | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 24);
@@ -49,9 +52,12 @@ export function SiteHeader() {
         <span>{brand.identity.logo.wordmark}</span>
       </Link>
 
-      <div className={styles.desktopLinks}>
+      <div className={styles.desktopLinks} onMouseLeave={() => setHoveredLink(null)}>
         {brand.navigation.links.map((item) => (
-          <Link className={styles.link} href={item.href} key={item.href}>{item.label}</Link>
+          <Link className={styles.link} href={item.href} key={item.href} onMouseEnter={() => setHoveredLink(item.href)}>
+            {hoveredLink === item.href && !reduceMotion ? <motion.span layoutId="nav-bubble" className={styles.bubble} transition={{ type: "spring", stiffness: 420, damping: 24, mass: 0.65 }} /> : null}
+            <span className={styles.linkLabel}>{item.label}</span>
+          </Link>
         ))}
       </div>
 

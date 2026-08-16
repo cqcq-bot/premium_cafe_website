@@ -5,8 +5,9 @@ import { useEffect, useState } from "react";
 import styles from "./brand-intro.module.css";
 
 const introSessionKey = "dcafe-brand-intro-seen";
+const introDuration = 2200;
 
-export function BrandIntro() {
+export function BrandIntro({ onFinished }: { onFinished?: () => void }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -21,13 +22,24 @@ export function BrandIntro() {
     const timeout = window.setTimeout(() => {
       window.sessionStorage.setItem(introSessionKey, "true");
       setVisible(false);
-    }, 4000);
+      onFinished?.();
+    }, introDuration);
 
     return () => {
       window.clearTimeout(startTimeout);
       window.clearTimeout(timeout);
     };
-  }, []);
+  }, [onFinished]);
+
+  useEffect(() => {
+    if (!visible) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [visible]);
 
   if (!visible) return null;
 

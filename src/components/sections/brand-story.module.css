@@ -1,10 +1,11 @@
-.sectionShell { margin: 0 auto; max-width: 76rem; padding: 8rem 2rem; width: 100%; }
+.sectionShell { margin: 0 auto; max-width: 76rem; padding: 8rem 2rem; position: relative; width: 100%; z-index: 1; }
 .eyebrow { color: var(--brand-accent); font-size: 0.67rem; font-weight: 700; letter-spacing: 0.16em; margin-bottom: 1.35rem; text-transform: uppercase; }
 .sectionIntro h2, .philosophy h2, .craftHeader h2, .menuHeader h2, .momentsHeader h2 { color: var(--brand-ink); font-family: var(--font-heading); font-size: 4.8rem; font-weight: 400; letter-spacing: -0.025em; line-height: 0.98; margin: 0; }
 .sectionIntro h2 em, .philosophy h2 em, .craftHeader h2 em, .menuHeader h2 em, .momentsHeader h2 em { color: var(--brand-accent); font-style: italic; }
 .introCopy, .philosophyCopy, .craftLead, .menuLead { color: var(--brand-muted); font-size: 0.98rem; line-height: 1.7; }
 
-.collection { background: var(--brand-background); }
+.collection { background: var(--brand-background); position: relative; }
+.collection::before { background: linear-gradient(180deg, var(--brand-surface-deep) 0%, var(--brand-background) 100%); content: ""; height: clamp(2.5rem, 5vw, 4rem); inset: 0 0 auto; pointer-events: none; position: absolute; }
 .sectionIntro { align-items: end; display: grid; grid-template-columns: 1.1fr 0.9fr; margin-bottom: 4rem; }
 .sectionIntro .eyebrow { grid-column: 1 / -1; }
 .introCopy { justify-self: end; margin: 0 0 0.25rem; max-width: 18rem; }
@@ -23,13 +24,15 @@
 .cardMeta p { color: var(--brand-muted); font-size: 0.78rem; line-height: 1.55; margin: 0; max-width: 12rem; }
 .cardMeta > span { color: var(--brand-accent); font-size: 0.75rem; padding-top: 0.2rem; }
 
-.philosophy { background: var(--brand-surface-deep); }
+.philosophy { background: var(--brand-surface-deep); position: relative; }
+.philosophy::before { background: linear-gradient(180deg, var(--brand-hero-background) 0%, var(--brand-surface-deep) 100%); content: ""; height: clamp(2.5rem, 5vw, 4rem); inset: 0 0 auto; pointer-events: none; position: absolute; }
 .philosophyGrid { display: grid; gap: 3rem; grid-template-columns: 0.7fr 1.3fr; }
 .philosophyGrid > div { max-width: 43rem; }
 .philosophyCopy { max-width: 29rem; margin: 2rem 0 0 14%; }
 .philosophyCopy + .philosophyCopy { margin-top: 1rem; }
 
-.craftsmanship { background: var(--brand-dark); color: var(--brand-dark-text); }
+.craftsmanship { background: var(--brand-dark); color: var(--brand-dark-text); position: relative; }
+.craftsmanship::before { background: linear-gradient(180deg, var(--brand-background) 0%, var(--brand-dark) 100%); content: ""; height: clamp(2.5rem, 5vw, 4rem); inset: 0 0 auto; pointer-events: none; position: absolute; }
 .craftHeader { align-items: end; display: grid; grid-template-columns: 1fr 0.6fr; margin-bottom: 6rem; }
 .craftHeader h2 { color: var(--brand-dark-text); }
 .craftHeader h2 em { color: var(--brand-accent-light); }
@@ -42,7 +45,8 @@
 .craftStep p { color: var(--brand-dark-muted); font-size: 0.84rem; line-height: 1.6; margin: 0; max-width: 13rem; }
 .stepLine { background: var(--brand-border-deep); height: 1px; left: 1.9rem; position: absolute; right: 0.8rem; top: 0.25rem; }
 
-.menu { background: var(--brand-background); }
+.menu { background: var(--brand-background); position: relative; }
+.menu::before { background: linear-gradient(180deg, var(--brand-dark) 0%, var(--brand-background) 100%); content: ""; height: clamp(2.5rem, 5vw, 4rem); inset: 0 0 auto; pointer-events: none; position: absolute; }
 .menuHeader { align-items: end; display: grid; grid-template-columns: 1fr 0.6fr; margin-bottom: 4.5rem; }
 .menuLead { justify-self: end; margin: 0 0 0.35rem; max-width: 18rem; }
 .categoryList { border-top: 1px solid var(--brand-border); }
@@ -54,16 +58,17 @@
 .categoryArrow { font-size: 1.25rem; transition: transform var(--duration-fast) var(--ease-standard); }
 .category:hover .categoryArrow { transform: translate(3px, -3px); }
 
-.moments { background: var(--brand-surface-warm); }
+.moments { background: var(--brand-surface-warm); position: relative; }
+.moments::before { background: linear-gradient(180deg, var(--brand-background) 0%, var(--brand-surface-warm) 100%); content: ""; height: clamp(2.5rem, 5vw, 4rem); inset: 0 0 auto; pointer-events: none; position: absolute; }
 .moments .sectionShell { max-width: 96rem; padding-block: 6rem; padding-inline: 2.5vw; }
 .momentsHeader { align-items: end; display: flex; justify-content: space-between; margin-bottom: 4rem; }
 .momentsHeader .eyebrow { align-self: start; }
 .galleryLead { color: var(--brand-muted); font-size: 0.95rem; line-height: 1.7; margin: 0 0 0.3rem; max-width: 20rem; }
 .editorialCanvas { background: var(--brand-dark); border-radius: 1.8rem; box-shadow: 0 1.5rem 4rem color-mix(in srgb, var(--brand-dark) 12%, transparent); overflow: hidden; padding: 0.5rem; }
-.momentGrid { display: grid; gap: 0.35rem; grid-auto-rows: 13rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.tileFrame { min-height: 0; min-width: 0; }
+.momentGrid { display: grid; gap: 0.85rem; grid-auto-rows: 13rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tileFrame { border-radius: 0.65rem; box-shadow: 0 0.7rem 1.5rem color-mix(in srgb, var(--brand-dark) 14%, transparent); min-height: 0; min-width: 0; overflow: hidden; }
 .moment { background: var(--brand-surface-soft); border: 0; cursor: zoom-in; margin: 0; overflow: hidden; padding: 0; position: relative; text-align: left; }
-.moment, .editorialTile { border-radius: 0.35rem; height: 100%; width: 100%; }
+.moment, .editorialTile { border-radius: 0.55rem; height: 100%; width: 100%; }
 .moment img { object-fit: cover; transition: filter var(--duration-slow) var(--ease-standard), transform var(--duration-slow) var(--ease-standard); }
 .moment:hover img { filter: saturate(1.08); transform: scale(1.04); }
 .momentOverlay { background: linear-gradient(transparent, color-mix(in srgb, var(--brand-dark) 55%, transparent)); inset: 0; opacity: 0; position: absolute; transition: opacity var(--duration-normal) var(--ease-standard); }
